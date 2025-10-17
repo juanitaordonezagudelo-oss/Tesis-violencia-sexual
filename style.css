@@ -1,0 +1,397 @@
+/* ------------------------- */
+/* ESTILOS BASE GENERALES */
+/* ------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@300;700&family=Montserrat:wght@600;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Merriweather', serif;
+}
+
+:root{
+  --morado: #6a0dad;
+  --morado-2: #4b0b5a;
+  --bg: #faf8fc;
+  --card: #fffafc;
+  --text: #000000;
+  --muted: #6b6b6b;
+  --morado-3: #5E2F73; 
+  --morado-oscuro: #37004C; 
+}
+
+/* BODY */
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* =========================
+   HEADER / NAV
+   ========================= */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1200;
+  background: linear-gradient(180deg, rgba(57,6,51,0.95), rgba(57,6,51,0.95));
+  /* más delgado: padding reducido */
+  padding: 10px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 2.4rem;
+  align-items: center;
+  padding: 0 18px;
+}
+
+.menu-item { position: relative; }
+
+/* Botón principal */
+.menu-btn{
+  background: none;
+  border: 0;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.menu-btn:hover{ color: #e6c3f0; }
+
+/* Flecha */
+.menu-btn .arrow{
+  width: 0; height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid #fff;
+  display: inline-block;
+  transform-origin: center;
+  transition: transform .25s ease;
+}
+.menu-btn.open .arrow{ transform: rotate(180deg); }
+
+/* Submenu */
+.submenu{
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 300px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  padding: 6px 0;
+  display: none;
+  z-index: 1300;
+  border: 1px solid rgba(178,143,198,0.18);
+}
+.submenu.show{ display: block; }
+
+.submenu li{ list-style:none; }
+.submenu li a{
+  display:block;
+  padding: 10px 14px;
+  color: var(--morado-2);
+  text-decoration: none;
+  font-weight:700;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+.submenu li a:hover{
+  background: var(--morado-2);
+  color: #fff;
+}
+
+/* =========================
+   HERO / PORTADA
+   ========================= */
+.hero{
+  position: relative;
+  height: 92vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  margin-top: 0; /* header fijo */
+}
+
+/* Imagen de fondo - capa 1 */
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: url("imagenes/imagen1.jpg") center/cover no-repeat;
+  z-index: 0;
+  transition: filter 0.9s ease, opacity 0.9s ease;
+}
+
+/* Capa 2: oscurecido + degradado inferior suave para evitar corte */
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.45) 0%,
+    rgba(0,0,0,0.45) 70%,
+    var(--bg) 100%
+  );
+  z-index: 1;
+  transition: background 0.9s ease;
+}
+
+/* Contenido */
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:1100px;
+  padding: 0 20px;
+  transition: transform 2.0s cubic-bezier(.2,.9,.2,1), color 0.6s ease;
+}
+
+.hero-content h1{
+  font-family:'Montserrat', sans-serif;
+  font-size: clamp(1.4rem, 2vw + 1rem, 2.2rem);
+  font-weight:800;
+  color: #fff;
+  line-height:1.15;
+  text-shadow: 0 4px 22px rgba(0,0,0,0.45);
+}
+
+/* EFECTO: solo imagen borrosa, texto nítido y baja */
+.hero.scroll-fade::before{
+  filter: blur(6px) grayscale(.05);
+  opacity: 0.92;
+}
+.hero.scroll-fade::after{
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.18) 0%,
+    rgba(255,255,255,0.18) 70%,
+    var(--bg) 100%
+  );
+}
+
+.hero-content.move-down{
+  transform: translateY(170px);
+}
+.hero-content.move-down h1{
+  color: var(--morado-2);
+  text-shadow: none;
+}
+
+/* =========================
+   MAIN / SECCIONES
+   ========================= */
+main{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.4rem 18px;
+}
+
+/* caja de contenido central */
+.contenido{
+  background: var(--card);
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(21,12,24,0.04);
+  color: var(--text);
+}
+
+.contenido h2 {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--morado-oscuro);
+  font-weight: 800;
+  font-size: 1.5rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1.2rem;
+  border-left: 6px solid var(--morado-3);
+  padding-left: 16px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+}
+
+.guiones {
+  list-style-type: disc; /* tipo de viñeta: disco */
+  padding-left: 20px;    /* espacio antes de la viñeta */
+  margin-left: 0;        /* quitar margen extra del ul */
+  font-family: 'Montserrat', sans-serif; /* que coincida con tu texto */
+  font-size: 16px;       /* tamaño del texto, ajusta según tu cuerpo */
+  line-height: 1.5;      /* altura de línea similar al cuerpo */
+  color: #333;           /* color del texto */
+}
+
+.guiones li {
+  margin-bottom: 0.5em;  /* espacio entre líneas de la lista */
+}
+
+.chapter-body p,
+.contenido p {
+  font-size: 1.03rem;
+  line-height: 1.75;
+  text-align: justify;
+  color: #000000;
+  margin-bottom: 1rem;
+}
+
+/* figuras */
+.illustration{ text-align:center; margin:18px 0; }
+.illustration img{ max-width:100%; border-radius:8px; box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+.illustration figcaption{ font-size:0.9rem; color:var(--muted); margin-top:6px; }
+
+/* subtitulos y subsubtitulos */
+.subtitulo {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--morado-3);
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin-top: 1.8rem;
+  margin-bottom: 0.8rem;
+  border-left: 4px solid var(--morado-claro);
+  padding-left: 12px;
+  letter-spacing: 0.3px;
+}
+
+/* SUB-SUBTÍTULO */
+.subsub {
+  font-family: 'Merriweather', serif;
+  color: #5f4b8b;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: 1.2rem;
+  margin-bottom: 0.6rem;
+  padding-left: 8px;
+  border-left: 3px solid rgba(202, 160, 230, 0.4);
+  letter-spacing: 0.2px;
+}
+
+/* PÁRRAFOS GENERALES */
+.contenido p {
+  font-family: 'Merriweather', serif;
+  color: #333;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+  text-align: justify;
+}
+
+/* EFECTO HOVER SUTIL EN TÍTULOS */
+.contenido h2:hover,
+.subtitulo:hover,
+.subsub:hover {
+  transform: translateX(5px);
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+/* listas estilo bullet corto con guión visual */
+.bullet-list {
+  list-style-type: disc;  /* viñetas normales */
+  margin: 0;              /* quitar margen externo */
+  padding-left: 1.5em;    /* sangría antes de la viñeta */
+  text-align: justify;
+}
+
+.bullet-list li {
+  margin-bottom: 0.5em;   /* espacio entre ítems */
+  line-height: 1.5;       /* igual al cuerpo del texto */
+  text-align: justify;
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+footer{
+  text-align:center;
+  padding: 2rem;
+  background: #23001c;
+  color: #fff;
+  margin-top: 40px;
+  font-size:0.95rem;
+}
+
+/* =========================
+   ANIMACIONES
+   ========================= */
+@keyframes fadeIn{
+  from{ opacity:0; transform: translateY(-6px); }
+  to{ opacity:1; transform:none; }
+}
+@keyframes fadeUp{
+  from{ opacity:0; transform: translateY(20px); }
+  to{ opacity:1; transform:none; }
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 900px){
+  .navbar{ gap: 1rem; padding: 8px 14px; }
+  .submenu{ min-width: 220px; left: auto; right: 0; }
+  .hero{ height: 70vh; }
+  .hero-content.move-down{ transform: translateY(100px); }
+  .contenido{ padding: 1.25rem; margin: 1.25rem; }
+  .hero-content h1{ font-size: 1.2rem; }
+}
+
+/* --- CONTENEDOR PRINCIPAL DEL TEXTO --- */
+.contenido {
+  max-width: 900px;
+  background-color: #ffffff;
+  margin: 2.5rem auto;
+  padding: 2.5rem;
+  border-radius: 16px;
+  border: 1.5px solid rgba(180, 140, 190, 0.3); /* borde sutil morado */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);   /* sombra más visible */
+  animation: fadeUp 0.8s ease;
+}
+
+
+/* Contenedor para centrar el botón */
+.btn-container {
+  text-align: center;  /* centra horizontalmente */
+  margin: 30px 0;      /* espacio arriba y abajo */
+}
+
+/* Estilo del botón */
+.btn-top {
+  padding: 12px 25px;
+  background-color: #2d1241; /* morado oscuro */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.btn-top:hover {
+  background-color:var(--morado-2); /* un poco más claro al pasar el mouse */
+}
+
+
+.full-width-video {
+  width: 100vw;       
+  height: auto;
+  margin-left: calc(-50vw + 50%);
+  display: block;
+}
